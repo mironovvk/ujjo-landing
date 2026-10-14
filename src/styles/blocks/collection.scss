@@ -1,0 +1,191 @@
+@use '../helpers' as *;
+
+.collection {
+  position: relative;
+  padding: 20px;
+  border: var(--border);
+
+  --swiper-navigation-color: var(--color-black);
+
+  &__swiper {
+    overflow: hidden;
+
+    .swiper-slide {
+      display: flex;
+      height: auto;
+    }
+  }
+
+  &__card {
+    position: relative;
+    display: flex;
+    aspect-ratio: 436 / 656;
+    flex-direction: column;
+    min-width: 0;
+    padding: fluid(118, 80) 20px 20px;
+    background: url('../../assets/images/backgrounds/lime-card-shape.svg') center / 100% 100%
+      no-repeat;
+
+    &:not(:first-child)::before {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: -9px;
+      width: fluid(54, 28);
+      height: fluid(83, 43);
+      transform: translateX(-50%);
+      background: url('../../assets/images/decorations/fire-badge.svg') center / contain no-repeat;
+      content: '';
+      pointer-events: none;
+    }
+
+    &:first-child::after,
+    &:last-child::after {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      width: fluid(60, 40);
+      height: fluid(60, 40);
+      background: url('../../assets/images/decorations/fire-circle.svg') center / contain no-repeat;
+      content: '';
+      pointer-events: none;
+    }
+
+    &:first-child::after {
+      left: 0;
+    }
+
+    &:last-child::after {
+      right: 0;
+    }
+  }
+
+  &__link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    color: inherit;
+    text-decoration: none;
+    transition: transform var(--transition-duration);
+
+    &:hover {
+      color: inherit;
+    }
+
+    @include hover {
+      transform: translateY(-4px);
+
+      .collection__image img {
+        transform: scale(1.04);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentcolor;
+      outline-offset: -2px;
+    }
+
+    @include reduced-motion {
+      transition: none;
+
+      &:hover {
+        transform: none;
+
+        .collection__image img {
+          transform: none;
+        }
+      }
+    }
+  }
+
+  &__eyebrow {
+    margin: 0 0 fluid(20, 16);
+    @include fluid-text(18, 14);
+    text-align: center;
+  }
+
+  &__title {
+    margin: 0;
+    @include fluid-text(32, 16);
+    text-align: center;
+  }
+
+  &__image {
+    flex: 1;
+    min-height: 0;
+    margin-top: fluid(20, 16);
+    overflow: hidden;
+    border: var(--border);
+    border-radius: var(--border-radius-m);
+    background-color: var(--color-lime);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      transition: transform var(--transition-duration-longer);
+    }
+  }
+
+  &__controls {
+    display: flex;
+    justify-content: center;
+    gap: fluid(20, 12);
+    margin-top: fluid(20, 12);
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      position: static;
+      margin: 0;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border: var(--border);
+    border-radius: 50%;
+    background-color: var(--color-white);
+    color: var(--color-black);
+    transition:
+      background-color var(--transition-duration),
+      color var(--transition-duration);
+
+    &::after {
+      display: none;
+    }
+
+    svg {
+      display: none;
+    }
+
+    &::before {
+      width: 10px;
+      height: 10px;
+      border-top: 2px solid currentcolor;
+      border-right: 2px solid currentcolor;
+      content: '';
+    }
+
+    &.swiper-button-prev::before {
+      margin-left: 4px;
+      transform: rotate(225deg);
+    }
+
+    &.swiper-button-next::before {
+      margin-right: 4px;
+      transform: rotate(45deg);
+    }
+
+    &:active:not(.swiper-button-disabled) {
+      background-color: var(--color-black);
+      color: var(--color-white);
+    }
+  }
+}

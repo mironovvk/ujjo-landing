@@ -1,0 +1,83 @@
+@use '../helpers' as *;
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: var(--border);
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__column {
+    display: grid;
+    min-width: 0;
+  }
+
+  &__column--left {
+    grid-template-rows: auto max-content auto;
+    border-right: var(--border);
+
+    @include mobile {
+      grid-template-rows: auto max-content auto;
+      border-right: 0;
+      border-bottom: var(--border);
+    }
+  }
+
+  &__column--right {
+    grid-template-rows: auto minmax(0, 1fr);
+
+    @include mobile {
+      grid-template-rows: auto auto;
+    }
+  }
+
+  &__brand,
+  &__title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    border-bottom: var(--border);
+  }
+
+  &__brand {
+    padding: fluid(20, 12);
+  }
+
+  &__wordmark,
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__image {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__ticker {
+    border-bottom: var(--border);
+  }
+
+  &__title {
+    flex-direction: column;
+    padding: fluid(20, 12);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  &__art {
+    min-height: 0;
+    padding: fluid(20, 12);
+  }
+
+  @include mobile {
+    &__image {
+      height: auto;
+      aspect-ratio: 703 / 470;
+    }
+  }
+}

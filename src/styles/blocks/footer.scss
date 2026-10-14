@@ -1,0 +1,97 @@
+@use '../helpers' as *;
+
+.footer {
+  overflow: hidden;
+  border: var(--border);
+  background-color: var(--color-lime);
+
+  > .ticker {
+    background-color: var(--color-white);
+  }
+
+  &__art {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1354 / 716;
+    background-color: var(--color-white);
+    padding: 20px;
+
+    &::before,
+    &::after {
+      position: absolute;
+      inset: 20px;
+      background-repeat: no-repeat;
+      content: '';
+      pointer-events: none;
+    }
+
+    &::before {
+      inset: 0;
+      z-index: -1;
+      background-image: url('../../assets/images/backgrounds/lime-splash.svg');
+      background-position: right -300px center;
+      background-size: 130% auto;
+
+      @include mobile {
+        background-position: right -16px center;
+      }
+    }
+
+    &::after {
+      z-index: 1;
+      background-image: url('../../assets/images/decorations/scalloped-story-frame.svg');
+      background-position: center;
+      background-size: 100% 100%;
+    }
+  }
+
+  &__wordmark {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 64%;
+    height: auto;
+  }
+
+  &__bottom {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: fluid(20, 12);
+    margin-top: 20px;
+    padding: 20px;
+    border-top: var(--border);
+    text-align: center;
+
+    @include mobile {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+
+    @include mobile {
+      grid-row: 2;
+    }
+
+    &--privacy {
+      justify-self: start;
+    }
+
+    &--instagram {
+      justify-self: end;
+    }
+  }
+
+  &__address {
+    @include mobile {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+  }
+}

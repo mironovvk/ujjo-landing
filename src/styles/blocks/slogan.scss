@@ -1,0 +1,77 @@
+@use '../helpers' as *;
+
+.slogan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: fluid(60, 40) fluid(20, 12);
+  border: var(--border);
+
+  @include media(1240px) {
+    padding-top: fluid(220, 120);
+  }
+
+  @include mobile {
+    padding-top: fluid(150, 112);
+    padding-bottom: fluid(40, 28);
+  }
+
+  &::before,
+  &::after {
+    position: absolute;
+    top: 50%;
+    width: fluid(225, 180);
+    height: fluid(258, 210);
+    background: url('../../assets/images/decorations/scorpion.svg') center / contain no-repeat;
+    content: '';
+    transform: translateY(-50%);
+
+    @include media(1240px) {
+      top: 10px;
+      width: fluid(170, 70);
+      height: fluid(190, 78);
+    }
+
+    @include mobile {
+      top: 12px;
+      width: fluid(90, 60);
+      height: fluid(100, 68);
+    }
+  }
+
+  &::before {
+    left: fluid(20, 16);
+    transform: translateY(-50%) scaleX(-1);
+
+    @include media(1240px) {
+      left: fluid(20, 10);
+      transform: none;
+    }
+
+    @include mobile {
+      left: fluid(20, 12);
+    }
+  }
+
+  &::after {
+    right: fluid(20, 16);
+
+    @include media(1240px) {
+      right: fluid(20, 10);
+      transform: none;
+    }
+
+    @include mobile {
+      right: fluid(20, 12);
+    }
+  }
+
+  &__title {
+    width: 100%;
+    max-width: 700px;
+    margin: 0;
+    @include fluid-text(65, 24);
+    text-align: center;
+  }
+}

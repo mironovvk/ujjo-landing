@@ -1,0 +1,12 @@
+@use '../helpers' as *;
+
+.story-image {
+  padding: fluid(20, 12);
+  border: var(--border);
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}

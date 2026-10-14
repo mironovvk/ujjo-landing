@@ -1,0 +1,5 @@
+$container-desktop-width: 1600;
+$container-laptop-width: 1280;
+$container-padding-x: 16;
+$container-desktop-outer-width: $container-desktop-width + $container-padding-x * 2;
+$container-laptop-outer-width: $container-laptop-width + $container-padding-x * 2;

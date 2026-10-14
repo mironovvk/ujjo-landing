@@ -1,0 +1,138 @@
+@use './helpers' as *;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-black) var(--color-white);
+  scroll-behavior: smooth;
+  scroll-padding-top: fluid(100, 60);
+
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
+
+  &.is-lock {
+    overflow: hidden;
+  }
+}
+
+body {
+  @include fluid-text(16, 14);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family-base);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1;
+  color: var(--color-black);
+  background-color: var(--color-bg-page);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+main {
+  flex-grow: 1;
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+  color: var(--color-black);
+}
+
+h1,
+.h1 {
+  @include fluid-text(58, 28);
+  font-weight: 400;
+}
+
+h2,
+.h2 {
+  @include fluid-text(48, 24);
+  font-weight: 400;
+}
+
+h3,
+.h3 {
+  @include fluid-text(38, 20);
+  font-weight: 400;
+}
+
+h4,
+.h4 {
+  @include fluid-text(24, 18);
+  font-weight: 400;
+}
+
+h5,
+.h5 {
+  @include fluid-text(22, 18);
+  font-weight: 400;
+}
+
+h6,
+.h6 {
+  @include fluid-text(20, 16);
+  font-weight: 400;
+}
+
+a,
+button,
+label,
+input,
+textarea,
+select,
+svg * {
+  transition-duration: var(--transition-duration);
+}
+
+a {
+  color: inherit;
+
+  @include hover {
+    color: var(--color-red);
+  }
+
+  &[class] {
+    text-decoration: none;
+  }
+}
+
+:focus-visible {
+  @include focus-visible;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: fluid(15, 8) fluid(44, 8);
+  border: none;
+  font-weight: 300;
+  cursor: pointer;
+  background-color: var(--color-red);
+  color: var(--color-white);
+
+  @include hover {
+    background-color: var(--color-button-hover);
+    color: var(--color-white);
+  }
+}

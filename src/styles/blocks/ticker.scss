@@ -1,0 +1,49 @@
+@use '../helpers' as *;
+
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+  padding: fluid(20, 12);
+  border: var(--border);
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 18s linear infinite;
+
+    @include reduced-motion {
+      animation-play-state: paused;
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: fluid(29, 12);
+    padding-right: fluid(30, 12);
+  }
+
+  &__item {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: fluid(29, 12);
+
+    &::after {
+      display: block;
+      width: fluid(68, 32);
+      height: fluid(31, 15);
+      background: url('../../assets/images/decorations/feather.svg') center / contain no-repeat;
+      content: '';
+    }
+  }
+}
